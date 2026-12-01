@@ -26,7 +26,7 @@
 
   const GOAL_EMOJIS = ['🎯', '🛡️', '✈️', '📱', '🚗', '🏠', '🎓', '💍', '💻', '🏥'];
   const TAG_EMOJIS = ['🏷️', '🐶', '🏋️', '☕', '🎮', '🎵', '⚡', '🎁', '📈', '🛠️'];
-  const TAG_COLORS = ['#10b981', '#38bdf8', '#fb7185', '#fbbf24', '#a78bfa', '#fb923c', '#22d3ee', '#f472b6'];
+  const TAG_COLORS = ['#1078b9', '#38bdf8', '#fb7185', '#fbbf24', '#a78bfa', '#fb923c', '#22d3ee', '#f472b6'];
 
   // DOM Shortcuts
   const $ = (id) => document.getElementById(id);
