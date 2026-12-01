@@ -15,7 +15,7 @@
     { id: 'transporte', name: 'Transporte', emoji: '🚌', color: '#38bdf8' },
     { id: 'hogar', name: 'Hogar', emoji: '🏠', color: '#a78bfa' },
     { id: 'servicios', name: 'Servicios', emoji: '💡', color: '#fbbf24' },
-    { id: 'salud', name: 'Salud', emoji: '💊', color: '#34d399' },
+    { id: 'salud', name: 'Salud', emoji: '💊', color: '#2dd4bf' },
     { id: 'ocio', name: 'Ocio', emoji: '🎬', color: '#f472b6' },
     { id: 'compras', name: 'Compras', emoji: '🛍️', color: '#fb923c' },
     { id: 'educacion', name: 'Educación', emoji: '📚', color: '#60a5fa' },
@@ -23,10 +23,10 @@
   ];
 
   const DEFAULT_INCOME_TYPES = [
-    { id: 'sueldo', name: 'Sueldo', emoji: '💼', color: '#10b981' },
-    { id: 'freelance', name: 'Freelance', emoji: '💻', color: '#34d399' },
+    { id: 'sueldo', name: 'Sueldo', emoji: '💼', color: '#1078b9' },
+    { id: 'freelance', name: 'Freelance', emoji: '💻', color: '#3b9ae1' },
     { id: 'ventas', name: 'Ventas', emoji: '🏷️', color: '#22d3ee' },
-    { id: 'negocio', name: 'Negocio', emoji: '🏪', color: '#4ade80' },
+    { id: 'negocio', name: 'Negocio', emoji: '🏪', color: '#60a5fa' },
     { id: 'bono', name: 'Bono / Propina', emoji: '🎁', color: '#a3e635' },
     { id: 'reembolso', name: 'Reembolso', emoji: '↩️', color: '#38bdf8' },
     { id: 'otro_ingreso', name: 'Otro ingreso', emoji: '✨', color: '#818cf8' },
