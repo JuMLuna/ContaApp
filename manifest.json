@@ -1,0 +1,19 @@
+{
+  "name": "MiConta - Finanzas Personales",
+  "short_name": "MiConta",
+  "description": "Controla tus ingresos semanales, gastos por concepto y categoría, efectivo o tarjeta, y metas de ahorro.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1120",
+  "theme_color": "#10b981",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

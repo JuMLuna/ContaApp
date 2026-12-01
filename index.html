@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1120" id="metaThemeColor" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="MiConta" />
+  <title>MiConta · Finanzas Personales</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon.svg" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="header-left">
+        <div class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/>
+            <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="app-title" id="headerTitle">MiConta</h1>
+          <p class="app-subtitle" id="headerSubtitle">Resumen financiero</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="btnInstallApp" title="Instalar app" hidden aria-label="Instalar aplicación">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+        </button>
+        <button class="icon-btn" id="btnToggleTheme" title="Cambiar tema" aria-label="Cambiar tema claro/oscuro">
+          <svg id="iconSun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg id="iconMoon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden>
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Views -->
+    <main class="app-main" id="appMain">
+      <!-- TAB 1: INICIO / RESUMEN -->
+      <section class="tab-view active" id="view-home" aria-label="Inicio">
+        <!-- Balance Card -->
+        <div class="balance-card">
+          <div class="balance-top">
+            <span class="balance-label">Balance disponible total</span>
+            <span class="pill-badge" id="balanceStatusBadge">Al día</span>
+          </div>
+          <div class="balance-amount" id="totalBalanceAmount">$0.00</div>
+          <div class="wallet-splits">
+            <div class="wallet-chip">
+              <span class="wallet-icon cash" aria-hidden="true">💵</span>
+              <div>
+                <span class="wallet-name">Efectivo</span>
+                <strong class="wallet-value" id="cashBalanceAmount">$0.00</strong>
+              </div>
+            </div>
+            <div class="wallet-chip">
+              <span class="wallet-icon card" aria-hidden="true">💳</span>
+              <div>
+                <span class="wallet-name">Tarjeta</span>
+                <strong class="wallet-value" id="cardBalanceAmount">$0.00</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Week Selector -->
+        <div class="week-selector-card">
+          <button class="week-nav-btn" id="btnPrevWeek" aria-label="Semana anterior">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <div class="week-info">
+            <span class="week-badge" id="weekBadgeLabel">Esta semana</span>
+            <strong class="week-range" id="weekRangeLabel">—</strong>
+          </div>
+          <button class="week-nav-btn" id="btnNextWeek" aria-label="Semana siguiente">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+
+        <!-- Weekly Summary: Ganado vs Gastado -->
+        <div class="weekly-metrics-grid">
+          <div class="metric-card income">
+            <div class="metric-header">
+              <span class="metric-dot"></span>
+              <span>Ganado en la semana</span>
+            </div>
+            <strong class="metric-value" id="weekIncomeAmount">$0.00</strong>
+            <span class="metric-sub" id="weekIncomeBreakdown">💵 $0 · 💳 $0</span>
+          </div>
+          <div class="metric-card expense">
+            <div class="metric-header">
+              <span class="metric-dot"></span>
+              <span>Gastado en la semana</span>
+            </div>
+            <strong class="metric-value" id="weekExpenseAmount">$0.00</strong>
+            <span class="metric-sub" id="weekExpenseBreakdown">💵 $0 · 💳 $0</span>
+          </div>
+        </div>
+
+        <!-- Weekly Spend Ratio Progress -->
+        <div class="card-panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Ritmo semanal</h2>
+              <p class="panel-sub" id="weekNetSummary">Saldo semanal: $0.00</p>
+            </div>
+            <span class="ratio-pill" id="weekSpendRatio">0% gastado</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="weekSpendProgressBar" style="width: 0%"></div>
+          </div>
+          <div class="quick-action-row">
+            <button class="quick-btn income" id="btnQuickIncome">+ Agregar ingreso</button>
+            <button class="quick-btn expense" id="btnQuickExpense">- Agregar gasto</button>
+          </div>
+        </div>
+
+        <!-- Category Chart -->
+        <div class="card-panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Gastos por categoría</h2>
+            <span class="panel-sub" id="weekCategoryCount">0 conceptos</span>
+          </div>
+          <div class="chart-wrapper" id="categoryChartContainer">
+            <!-- Rendered by charts.js -->
+          </div>
+        </div>
+
+        <!-- Goals Preview -->
+        <div class="card-panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Metas de ahorro</h2>
+            <button class="text-link-btn" id="btnSeeAllGoals">Ver todas</button>
+          </div>
+          <div id="homeGoalsPreview" class="goals-preview-list"></div>
+        </div>
+
+        <!-- Recent Movements Preview -->
+        <div class="card-panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Últimos movimientos</h2>
+            <button class="text-link-btn" id="btnSeeAllMovements">Ver todos</button>
+          </div>
+          <div id="homeRecentList" class="tx-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: MOVIMIENTOS -->
+      <section class="tab-view" id="view-movements" aria-label="Movimientos">
+        <div class="search-bar-wrap">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="txSearchInput" placeholder="Buscar por concepto, categoría o tipo..." autocomplete="off" />
+        </div>
+
+        <div class="filter-chips-scroll" id="txTypeFilters">
+          <button class="filter-chip active" data-filter-type="all">Todos</button>
+          <button class="filter-chip" data-filter-type="expense">Gastos</button>
+          <button class="filter-chip" data-filter-type="income">Ingresos</button>
+          <button class="filter-chip" data-filter-type="saving">Ahorros</button>
+        </div>
+
+        <div class="filter-row-dual">
+          <select id="txFilterMethod" aria-label="Filtrar por método de pago">
+            <option value="all">💵💳 Efectivo y Tarjeta</option>
+            <option value="efectivo">💵 Solo Efectivo</option>
+            <option value="tarjeta">💳 Solo Tarjeta</option>
+          </select>
+          <select id="txFilterPeriod" aria-label="Filtrar por periodo">
+            <option value="week">Semana seleccionada</option>
+            <option value="month">Este mes</option>
+            <option value="all">Todo el historial</option>
+          </select>
+        </div>
+
+        <div class="filter-row-single">
+          <select id="txFilterCategory" aria-label="Filtrar por categoría o tipo">
+            <option value="all">Todas las categorías / tipos</option>
+          </select>
+        </div>
+
+        <div class="movements-summary-strip" id="movementsSummaryStrip">
+          <span>0 movimientos</span>
+          <strong>$0.00</strong>
+        </div>
+
+        <div id="fullTxList" class="tx-list"></div>
+      </section>
+
+      <!-- TAB 3: METAS DE AHORRO -->
+      <section class="tab-view" id="view-goals" aria-label="Metas de ahorro">
+        <div class="goals-hero-card">
+          <div>
+            <span class="balance-label">Total ahorrado en metas</span>
+            <div class="goals-total-amount" id="totalSavedInGoals">$0.00</div>
+          </div>
+          <button class="primary-pill-btn" id="btnOpenNewGoal">+ Nueva meta</button>
+        </div>
+
+        <div id="goalsFullList" class="goals-full-list"></div>
+      </section>
+
+      <!-- TAB 4: AJUSTES Y CATÁLOGOS -->
+      <section class="tab-view" id="view-settings" aria-label="Ajustes">
+        <div class="card-panel">
+          <h2 class="panel-title">Preferencias</h2>
+          <div class="setting-item">
+            <div>
+              <strong>Moneda</strong>
+              <p class="panel-sub">Símbolo mostrado en toda la app</p>
+            </div>
+            <select id="settingCurrency" class="compact-select">
+              <option value="MXN">MXN ($)</option>
+              <option value="USD">USD ($)</option>
+              <option value="EUR">EUR (€)</option>
+              <option value="COP">COP ($)</option>
+              <option value="ARS">ARS ($)</option>
+              <option value="PEN">PEN (S/)</option>
+            </select>
+          </div>
+          <div class="setting-item">
+            <div>
+              <strong>Inicio de semana</strong>
+              <p class="panel-sub">Día en que reinicia tu semana</p>
+            </div>
+            <select id="settingWeekStart" class="compact-select">
+              <option value="1">Lunes</option>
+              <option value="0">Domingo</option>
+              <option value="6">Sábado</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card-panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Categorías de gasto</h2>
+            <button class="text-link-btn" id="btnAddExpenseCat">+ Agregar</button>
+          </div>
+          <div id="expenseCategoriesChips" class="tags-cloud"></div>
+        </div>
+
+        <div class="card-panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Tipos de ingreso</h2>
+            <button class="text-link-btn" id="btnAddIncomeType">+ Agregar</button>
+          </div>
+          <div id="incomeTypesChips" class="tags-cloud"></div>
+        </div>
+
+        <div class="card-panel">
+          <h2 class="panel-title">Respaldo y datos</h2>
+          <p class="panel-sub mb-12">Tus finanzas se guardan automáticamente en este dispositivo. Puedes exportar una copia cuando quieras.</p>
+          <div class="backup-actions-grid">
+            <button class="secondary-btn" id="btnExportJson">Exportar respaldo (.json)</button>
+            <button class="secondary-btn" id="btnExportCsv">Exportar Excel (.csv)</button>
+            <label class="secondary-btn file-label">
+              Importar respaldo (.json)
+              <input type="file" id="inputImportJson" accept=".json,application/json" hidden />
+            </label>
+            <button class="secondary-btn" id="btnLoadDemoData">Cargar datos de ejemplo</button>
+            <button class="danger-btn" id="btnResetAllData">Borrar todos los datos</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Navegación principal">
+      <button class="nav-item active" data-tab="home">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Inicio</span>
+      </button>
+      <button class="nav-item" data-tab="movements">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        <span>Movimientos</span>
+      </button>
+      <div class="nav-fab-slot">
+        <button class="fab-btn" id="btnMainFab" aria-label="Nuevo movimiento">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+      </div>
+      <button class="nav-item" data-tab="goals">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+        <span>Metas</span>
+      </button>
+      <button class="nav-item" data-tab="settings">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span>Ajustes</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL / BOTTOM SHEET: NUEVO O EDITAR MOVIMIENTO -->
+  <div class="sheet-backdrop" id="txSheetBackdrop" hidden>
+    <div class="bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="txSheetTitle">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h2 id="txSheetTitle">Registrar movimiento</h2>
+        <button class="sheet-close-btn" data-close-sheet="txSheetBackdrop" aria-label="Cerrar">✕</button>
+      </div>
+      <form id="txForm" class="sheet-form">
+        <input type="hidden" id="txEditId" />
+
+        <div class="segmented-control" id="txTypeSegment">
+          <button type="button" class="seg-btn active" data-tx-type="expense">Gasto</button>
+          <button type="button" class="seg-btn" data-tx-type="income">Ingreso</button>
+        </div>
+
+        <div class="amount-input-box">
+          <span class="currency-prefix" id="txCurrencyPrefix">$</span>
+          <input type="number" id="txAmount" inputmode="decimal" step="0.01" min="0.01" placeholder="0.00" required />
+        </div>
+
+        <div class="form-group">
+          <label for="txMethod">Método de pago</label>
+          <div class="method-toggle-grid">
+            <button type="button" class="method-btn active" data-method="efectivo">
+              <span>💵</span> Efectivo
+            </button>
+            <button type="button" class="method-btn" data-method="tarjeta">
+              <span>💳</span> Tarjeta
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group" id="txConceptGroup">
+          <label for="txConcept" id="txConceptLabel">Concepto del gasto</label>
+          <input type="text" id="txConcept" maxlength="80" placeholder="Ej. Tacos, Uber, Supermercado..." required />
+          <div class="recent-concepts" id="recentConceptsRow"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="txCategory" id="txCategoryLabel">Categoría</label>
+          <div class="category-grid-picker" id="txCategoryPicker"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="txDate">Fecha</label>
+          <input type="date" id="txDate" required />
+        </div>
+
+        <div class="sheet-actions">
+          <button type="button" class="danger-outline-btn" id="btnDeleteTx" hidden>Eliminar</button>
+          <button type="submit" class="primary-submit-btn" id="btnSaveTx">Guardar movimiento</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL / BOTTOM SHEET: NUEVA O EDITAR META -->
+  <div class="sheet-backdrop" id="goalSheetBackdrop" hidden>
+    <div class="bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="goalSheetTitle">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h2 id="goalSheetTitle">Nueva meta de ahorro</h2>
+        <button class="sheet-close-btn" data-close-sheet="goalSheetBackdrop" aria-label="Cerrar">✕</button>
+      </div>
+      <form id="goalForm" class="sheet-form">
+        <input type="hidden" id="goalEditId" />
+
+        <div class="form-group">
+          <label for="goalName">Nombre de la meta</label>
+          <input type="text" id="goalName" maxlength="60" placeholder="Ej. Fondo de emergencia, Viaje, Laptop..." required />
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="goalTarget">Monto objetivo</label>
+            <input type="number" id="goalTarget" inputmode="decimal" step="0.01" min="1" placeholder="5000" required />
+          </div>
+          <div class="form-group">
+            <label for="goalCurrent">Ahorro actual</label>
+            <input type="number" id="goalCurrent" inputmode="decimal" step="0.01" min="0" placeholder="0" value="0" />
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="goalDeadline">Fecha meta (opcional)</label>
+            <input type="date" id="goalDeadline" />
+          </div>
+          <div class="form-group">
+            <label>Ícono</label>
+            <div class="emoji-picker-row" id="goalEmojiPicker"></div>
+          </div>
+        </div>
+
+        <div class="sheet-actions">
+          <button type="button" class="danger-outline-btn" id="btnDeleteGoal" hidden>Eliminar</button>
+          <button type="submit" class="primary-submit-btn">Guardar meta</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL / BOTTOM SHEET: ABONAR A META -->
+  <div class="sheet-backdrop" id="contributeSheetBackdrop" hidden>
+    <div class="bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="contributeSheetTitle">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h2 id="contributeSheetTitle">Abonar a meta</h2>
+        <button class="sheet-close-btn" data-close-sheet="contributeSheetBackdrop" aria-label="Cerrar">✕</button>
+      </div>
+      <form id="contributeForm" class="sheet-form">
+        <input type="hidden" id="contributeGoalId" />
+        <p class="panel-sub" id="contributeGoalInfo">Meta seleccionada</p>
+
+        <div class="amount-input-box">
+          <span class="currency-prefix" id="contributeCurrencyPrefix">$</span>
+          <input type="number" id="contributeAmount" inputmode="decimal" step="0.01" min="0.01" placeholder="0.00" required />
+        </div>
+
+        <div class="form-group">
+          <label>¿De dónde sale este ahorro?</label>
+          <div class="method-toggle-grid" id="contributeMethodToggle">
+            <button type="button" class="method-btn active" data-contrib-method="efectivo">
+              <span>💵</span> Efectivo
+            </button>
+            <button type="button" class="method-btn" data-contrib-method="tarjeta">
+              <span>💳</span> Tarjeta
+            </button>
+          </div>
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="contributeDeductBalance" checked />
+          <span>Registrar como movimiento para descontar de mi saldo disponible</span>
+        </label>
+
+        <div class="sheet-actions">
+          <button type="submit" class="primary-submit-btn">Confirmar abono</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL / BOTTOM SHEET: NUEVA CATEGORÍA O TIPO DE INGRESO -->
+  <div class="sheet-backdrop" id="tagSheetBackdrop" hidden>
+    <div class="bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="tagSheetTitle">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h2 id="tagSheetTitle">Nueva categoría</h2>
+        <button class="sheet-close-btn" data-close-sheet="tagSheetBackdrop" aria-label="Cerrar">✕</button>
+      </div>
+      <form id="tagForm" class="sheet-form">
+        <input type="hidden" id="tagKind" value="expense" />
+        <div class="form-group">
+          <label for="tagName">Nombre</label>
+          <input type="text" id="tagName" maxlength="28" placeholder="Ej. Mascotas, Gimnasio, Bonos..." required />
+        </div>
+        <div class="form-group">
+          <label>Ícono</label>
+          <div class="emoji-picker-row" id="tagEmojiPicker"></div>
+        </div>
+        <div class="sheet-actions">
+          <button type="submit" class="primary-submit-btn">Agregar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="appToast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./js/storage.js"></script>
+  <script src="./js/charts.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
